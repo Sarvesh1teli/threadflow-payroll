@@ -1,0 +1,37 @@
+{
+  "name": "threadflow-payroll",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Teli ThreadFlow Payroll SaaS",
+  "scripts": {
+    "check": "node scripts/check-design.cjs && node scripts/check-server.cjs",
+    "start": "node server/index.cjs",
+    "db:migrate": "node scripts/migrate.cjs",
+    "owner:create": "node scripts/create-owner.cjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test tests/foundation.test.cjs tests/mail.test.cjs tests/operations.test.cjs tests/payroll.test.cjs",
+    "test:browser": "node tests/browser.cjs && node tests/operations-browser.cjs && node tests/payroll-browser.cjs",
+    "format:check": "prettier --check src server scripts tests docs package.json vite.config.mjs index.html",
+    "test:operations:browser": "node tests/operations-browser.cjs",
+    "test:payroll:browser": "node tests/payroll-browser.cjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "lucide-react": "^1.77.0",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.1",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
